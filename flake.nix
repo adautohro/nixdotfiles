@@ -43,10 +43,10 @@
     }:
     {
       nixosConfigurations = {
-        nixos = nixpkgs.lib.nixosSystem {
+        orion = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; }; # Pass the inputs dependencies to all modules below
           modules = [
-            ./configuration.nix
+            ./hosts/lenovo-ideapad-3-amd
             nixos-hardware.nixosModules.lenovo-ideapad-15alc6
             home-manager.nixosModules.home-manager
             {

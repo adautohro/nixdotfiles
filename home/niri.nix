@@ -105,6 +105,9 @@
         "Mod+N" = {
           spawn-sh = "noctalia msg panel-toggle noctalia/notes:panel";
         };
+        "Mod+T" = {
+          spawn-sh = "noctalia msg panel-toggle wallpaper";
+        };
         "Mod+I" = {
           spawn-sh = "noctalia msg settings-toggle";
         };
