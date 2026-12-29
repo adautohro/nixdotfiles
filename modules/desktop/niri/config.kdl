@@ -1,0 +1,413 @@
+input {
+	keyboard {
+		numlock // start with numlock on
+		xkb {
+			layout "br"
+			options "ctrl:swapcaps" // swap capslock with control
+			variant "abnt2"
+		}
+	}
+
+	touchpad {
+		natural-scroll
+		tap // touchpad tap to mouse click support
+	}
+}
+
+output "eDP-1" {
+    focus-at-startup
+	position x=0 y=0
+	variable-refresh-rate
+}
+
+output "HDMI-A-1" {
+	variable-refresh-rate
+}
+
+prefer-no-csd // Ask to disabel client side decorations (Fixes transparent windows)
+screenshot-path "~/Screenshots/%Y-%m-%d %H-%M-%S.png"
+spawn-at-startup "noctalia"
+
+cursor {
+	xcursor-size 24
+	xcursor-theme "Bibata-Original-Ice"
+
+	hide-when-typing
+	hide-after-inactive-ms 3000
+}
+
+environment {
+	QT_QPA_PLATFORMTHEME "xdgdesktopportal"
+}
+
+hotkey-overlay {
+	skip-at-startup
+}
+
+layout {
+	always-center-single-column
+	default-column-width {
+		proportion 0.500000
+	}
+	focus-ring {
+		active-color "#FFFFFF"
+		inactive-color "#505050"
+		width 2
+	}
+	gaps 8 // spacing between windows
+	preset-column-widths {
+		proportion 0.333330
+		proportion 0.500000
+		proportion 0.666670
+	}
+}
+
+switch-events {
+	lid-close {
+		spawn "noctalia" "msg" "session" "lock-and-suspend"
+	}
+}
+
+// Layer rules
+layer-rule {
+	match namespace="^noctalia-backdrop"
+	place-within-backdrop true
+}
+
+// Window rules
+window-rule {
+	geometry-corner-radius 12
+	draw-border-with-background false
+	clip-to-geometry true
+}
+
+window-rule {
+	match app-id="^termfilechooser" title="^termfilechooser"
+	open-floating true
+}
+
+// Bindings
+binds {
+	Alt+Print {
+		screenshot-window
+	}
+	Ctrl+Alt+Delete {
+		quit
+	}
+	Ctrl+Print {
+		screenshot-screen
+	}
+	Mod+1 {
+		focus-workspace 1
+	}
+	Mod+2 {
+		focus-workspace 2
+	}
+	Mod+3 {
+		focus-workspace 3
+	}
+	Mod+4 {
+		focus-workspace 4
+	}
+	Mod+5 {
+		focus-workspace 5
+	}
+	Mod+6 {
+		focus-workspace 6
+	}
+	Mod+7 {
+		focus-workspace 7
+	}
+	Mod+8 {
+		focus-workspace 8
+	}
+	Mod+9 {
+		focus-workspace 9
+	}
+	Mod+BracketLeft {
+		consume-or-expel-window-left
+	}
+	Mod+BracketRight {
+		consume-or-expel-window-right
+	}
+	Mod+C {
+		center-column
+	}
+	Mod+Comma {
+		consume-window-into-column
+	}
+	Mod+Ctrl+1 {
+		move-column-to-workspace 1
+	}
+	Mod+Ctrl+2 {
+		move-column-to-workspace 2
+	}
+	Mod+Ctrl+3 {
+		move-column-to-workspace 3
+	}
+	Mod+Ctrl+4 {
+		move-column-to-workspace 4
+	}
+	Mod+Ctrl+5 {
+		move-column-to-workspace 5
+	}
+	Mod+Ctrl+6 {
+		move-column-to-workspace 6
+	}
+	Mod+Ctrl+7 {
+		move-column-to-workspace 7
+	}
+	Mod+Ctrl+8 {
+		move-column-to-workspace 8
+	}
+	Mod+Ctrl+9 {
+		move-column-to-workspace 9
+	}
+	Mod+Ctrl+C {
+		center-visible-columns
+	}
+	Mod+Ctrl+Down {
+		move-window-down
+	}
+	Mod+Ctrl+End {
+		move-column-to-last
+	}
+	Mod+Ctrl+F {
+		expand-column-to-available-width
+	}
+	Mod+Ctrl+H {
+		move-column-left
+	}
+	Mod+Ctrl+Home {
+		move-column-to-first
+	}
+	Mod+Ctrl+J {
+		move-window-down-or-to-workspace-down
+	}
+	Mod+Ctrl+K {
+		move-window-up-or-to-workspace-up
+	}
+	Mod+Ctrl+L {
+		move-column-right
+	}
+	Mod+Ctrl+Left {
+		move-column-left
+	}
+	Mod+Ctrl+R {
+		reset-window-height
+	}
+	Mod+Ctrl+Right {
+		move-column-right
+	}
+	Mod+Ctrl+Shift+R {
+		switch-preset-window-height
+	}
+	Mod+Ctrl+Up {
+		move-window-up
+	}
+	Mod+Ctrl+WheelScrollDown cooldown-ms=150 {
+		move-column-to-workspace-down
+	}
+	Mod+Ctrl+WheelScrollLeft {
+		move-column-left
+	}
+	Mod+Ctrl+WheelScrollRight {
+		move-column-right
+	}
+	Mod+Ctrl+WheelScrollUp cooldown-ms=150 {
+		move-column-to-workspace-up
+	}
+	Mod+End {
+		focus-column-last
+	}
+	Mod+Equal {
+		set-column-width "+10%"
+	}
+	Mod+Escape allow-inhibiting=false {
+		toggle-keyboard-shortcuts-inhibit
+	}
+	Mod+F {
+		maximize-column
+	}
+	Mod+H {
+		focus-column-left
+	}
+	Mod+Home {
+		focus-column-first
+	}
+	Mod+I {
+		spawn-sh "noctalia msg settings-toggle"
+	}
+	Mod+J {
+		focus-window-or-workspace-down
+	}
+	Mod+K {
+		focus-window-or-workspace-up
+	}
+	Mod+L {
+		focus-column-right
+	}
+	Mod+M {
+		maximize-window-to-edges
+	}
+	Mod+Minus {
+		set-column-width "-10%"
+	}
+	Mod+N {
+		spawn-sh "noctalia msg panel-toggle noctalia/notes:panel"
+	}
+	Mod+O repeat=false {
+		toggle-overview
+	}
+	Mod+Period {
+		expel-window-from-column
+	}
+	Mod+P repeat=false {
+        spawn-sh "wl-present mirror" // Mirror selected display
+    }
+	Mod+Alt+P repeat=false {
+        spawn-sh "wl-present toggle-freeze"
+    }
+
+	Mod+Q repeat=false {
+		close-window
+	}
+	Mod+R {
+		switch-preset-column-width
+	}
+	Mod+Return {
+		spawn "kitty"
+	}
+	Mod+S {
+		spawn-sh "noctalia msg panel-toggle control-center"
+	}
+	Mod+Shift+Ctrl+Down {
+		move-column-to-monitor-down
+	}
+	Mod+Shift+Ctrl+H {
+		move-column-to-monitor-left
+	}
+	Mod+Shift+Ctrl+J {
+		move-column-to-monitor-down
+	}
+	Mod+Shift+Ctrl+K {
+		move-column-to-monitor-up
+	}
+	Mod+Shift+Ctrl+L {
+		move-column-to-monitor-right
+	}
+	Mod+Shift+Ctrl+Left {
+		move-column-to-monitor-left
+	}
+	Mod+Shift+Ctrl+Right {
+		move-column-to-monitor-right
+	}
+	Mod+Shift+Ctrl+Up {
+		move-column-to-monitor-up
+	}
+	Mod+Shift+Down {
+		focus-monitor-down
+	}
+	Mod+Shift+E {
+		quit
+	}
+	Mod+Shift+Equal {
+		set-window-height "+10%"
+	}
+	Mod+Shift+F {
+		fullscreen-window
+	}
+	Mod+Shift+H {
+		focus-monitor-left
+	}
+	Mod+Shift+J {
+		focus-monitor-down
+	}
+	Mod+Shift+K {
+		focus-monitor-up
+	}
+	Mod+Shift+L {
+		focus-monitor-right
+	}
+	Mod+Shift+Left {
+		focus-monitor-left
+	}
+	Mod+Shift+Minus {
+		set-window-height "-10%"
+	}
+	Mod+Shift+P {
+		power-off-monitors
+	}
+	Mod+Shift+R {
+		switch-preset-column-width-back
+	}
+	Mod+Shift+Right {
+		focus-monitor-right
+	}
+	Mod+Shift+Slash {
+		show-hotkey-overlay
+	}
+	Mod+Shift+Up {
+		focus-monitor-up
+	}
+	Mod+Shift+V {
+		switch-focus-between-floating-and-tiling
+	}
+	Mod+Space {
+		spawn-sh "noctalia msg panel-toggle launcher"
+	}
+	Mod+T {
+		spawn-sh "noctalia msg panel-toggle wallpaper"
+	}
+	Mod+V {
+		toggle-window-floating
+	}
+	Mod+W {
+		toggle-column-tabbed-display
+	}
+	Mod+WheelScrollDown cooldown-ms=150 {
+		focus-workspace-down
+	}
+	Mod+WheelScrollLeft {
+		focus-column-left
+	}
+	Mod+WheelScrollRight {
+		focus-column-right
+	}
+	Mod+WheelScrollUp cooldown-ms=150 {
+		focus-workspace-up
+	}
+	Print {
+		screenshot
+	}
+	XF86AudioLowerVolume allow-when-locked=true {
+		spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"
+	}
+	XF86AudioMicMute allow-when-locked=true {
+		spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+	}
+	XF86AudioMute allow-when-locked=true {
+		spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+	}
+	XF86AudioNext allow-when-locked=true {
+		spawn-sh "playerctl next"
+	}
+	XF86AudioPlay allow-when-locked=true {
+		spawn-sh "playerctl play-pause"
+	}
+	XF86AudioPrev allow-when-locked=true {
+		spawn-sh "playerctl previous"
+	}
+	XF86AudioRaiseVolume allow-when-locked=true {
+		spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"
+	}
+	XF86AudioStop allow-when-locked=true {
+		spawn-sh "playerctl stop"
+	}
+	XF86MonBrightnessDown allow-when-locked=true {
+		spawn-sh "noctalia msg brightness-down"
+	}
+	XF86MonBrightnessUp allow-when-locked=true {
+		spawn-sh "noctalia msg brightness-up"
+	}
+}
