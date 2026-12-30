@@ -113,6 +113,11 @@
       pulse.enable = true;
     };
 
+    programs.tack = {
+      enable = true;
+      package = pkgs.unstable.tack;
+    };
+
     # Better FHS support
     programs.nix-ld = {
       enable = true;

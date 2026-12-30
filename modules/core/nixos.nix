@@ -16,7 +16,7 @@ let
           networking.hostName = hostName;
           environment.shellAliases = {
             nix-switch = "sudo nixos-rebuild switch --flake /home/adautohro/.config/nixos#${hostName}";
-            update = "sudo nix flake update --flake /home/adautohro/.config/nixos";
+            update = "tack update -d /home/adautohro/.config/nixos";
           };
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;

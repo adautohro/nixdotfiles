@@ -235,6 +235,12 @@ radius = 3
 #
 [input.keyboard]
 numlock_toggle = true
+options = "ctrl:swapcaps"
+
+layout = "br"
+variant = "abnt2"
+model = "abnt2"
+track_layout = "global"
 
 # Focus can follow the pointer across tiled, floating, and pinned windows.
 #
@@ -253,6 +259,9 @@ numlock_toggle = true
 # Touchpad swipes per finger count and direction: "workspaces", "overview",
 # "overview_spread", or "none". https://docs.noctalia.dev/umbriel/input/#touchpad-gestures
 #
+[input.touchpad]
+
+[input.mouse]
 # [input.touchpad.gestures.four_finger]
 # up = "overview"
 # down = "overview_spread"
@@ -290,10 +299,16 @@ numlock_toggle = true
 # "Ctrl+Alt+Print" = { action = "screenshot-output --pick --no-save-to-file", repeat = false }
 
 "Mod+Return" = { action = "spawn kitty", repeat = false }
-"Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
-"Mod+Ctrl+L" = { action = "session-lock", repeat = false }
-"Mod+Escape" = "session-quit"
+# "Mod+Ctrl+L" = { action = "session-lock", repeat = false }
+
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Escape" = "spawn noctalia msg panel-toggle session"
+"Mod+V" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+W" = "spawn noctalia msg panel-toggle wallpaper"
+"Mod+?" = "cheatsheet-toggle"
+"Mod+[" = "config-reload"
+
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
@@ -306,24 +321,34 @@ numlock_toggle = true
 "XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
 "XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
-"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
-
 # Focus and movement
 "Mod+Left" = "window-focus-left"
 "Mod+Down" = "window-focus-down"
 "Mod+Up" = "window-focus-up"
 "Mod+Right" = "window-focus-right"
+
 "Mod+H" = "window-focus-left"
-"Mod+J" = "window-focus-down"
-"Mod+K" = "window-focus-up"
+"Mod+J" = "window-focus-or-workspace-down"
+"Mod+K" = "window-focus-or-workspace-up"
 "Mod+L" = "window-focus-right"
-"Mod+F1" = "window-focus-next"
+
 "Mod+Shift+H" = "column-move-left"
-"Mod+Shift+J" = "window-move-down"
-"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+J" = "window-move-or-workspace-down"
+"Mod+Shift+K" = "window-move-or-workspace-up"
 "Mod+Shift+L" = "column-move-right"
 
+"Mod+Ctrl+H" = "output-focus-left"
+"Mod+Ctrl+J" = "output-focus-down"
+"Mod+Ctrl+K" = "output-focus-up"
+"Mod+Ctrl+L" = "output-focus-right"
+
+"Mod+Ctrl+Shift+H" = "window-move-to-output-left"
+"Mod+Ctrl+Shift+J" = "column-move-to-output-down"
+"Mod+Ctrl+Shift+K" = "column-move-to-output-up"
+"Mod+Ctrl+Shift+L" = "window-move-to-output-right"
+
 # Window state and layout
+"Mod+C" = "column-center"
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
@@ -343,7 +368,7 @@ numlock_toggle = true
 "Mod+Ctrl+Period" = "window-consume-from-right"
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
-"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+# "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"
 "Mod+WheelUp" = "window-focus-left"
@@ -354,6 +379,11 @@ numlock_toggle = true
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Alt+Tab" = "window-switcher-hold"
 "Alt+Shift+Tab" = "window-switcher-hold reverse"
+
+"Mod+F1" = "workspace-set-layout scrolling"
+"Mod+F2" = "workspace-set-layout dwindle"
+"Mod+F3" = "workspace-set-layout master"
+"Mod+F4" = "workspace-set-layout stacking"
 # Optional live window overview, independent of the workspace overview.
 # "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 
